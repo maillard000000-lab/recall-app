@@ -1,8 +1,8 @@
 // Offline app shell for the standalone build (not used inside a claude.ai Artifact).
 // Bump VERSION when this file changes; the app's own files are re-fetched on every visit anyway.
-const VERSION = 'v4';
+const VERSION = 'v5';
 const CACHE = 'recall-shell-' + VERSION;
-const CORE = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
+const CORE = ['./', './index.html', './manifest.webmanifest', './favicon.png', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './badge.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil((async () => {
@@ -47,7 +47,7 @@ self.addEventListener('push', (e) => {
   e.waitUntil(self.registration.showNotification(d.title || 'RECALL', {
     body: d.body || '오늘의 단어 학습을 시작해 볼까요?',
     icon: './icon-192.png',
-    badge: './icon-192.png',
+    badge: './badge.png',
     tag: 'recall-daily',
     data: { url: d.url || './' },
   }));
