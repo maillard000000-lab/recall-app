@@ -1,6 +1,6 @@
 // Offline app shell for the standalone build (not used inside a claude.ai Artifact).
 // Bump VERSION when this file changes; the app's own files are re-fetched on every visit anyway.
-const VERSION = 'v3';
+const VERSION = 'v4';
 const CACHE = 'recall-shell-' + VERSION;
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 
@@ -25,6 +25,7 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.pathname.includes('/api/')) return; // never cache AI / image / TTS calls
+  if (url.pathname.endsWith('.apk')) return; // app download: straight from the network
   if (url.origin === location.origin) {
     if (url.pathname.includes('/assets/')) {
       // hashed file names never change: cache first
